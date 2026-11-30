@@ -18,7 +18,24 @@
     <div class="form-area">
       <form id="formulario" novalidate>
         <h2>Informações do participante</h2>
+        
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="Maria Silva">
+        </div>
 
+        <div class="campo">
+          <label for="nascimento">Data de nascimento</label>
+          <input type="text" id="nascimento" placeholder="dd/mm/aaaa" maxlength="10">
+          <span class="erro" id="erro-nascimento"></span>
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input type="text" id="cpf" placeholder="123.456.789-00" maxlength="14">
+          <span class="erro" id="erro-cpf"></span>
+        </div>
+        
       </form>
     </div>
   </div>
