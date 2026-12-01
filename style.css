@@ -167,3 +167,35 @@ form h2 {
 .btn-inscricao:hover {
     background-color: #b92e14;
 }
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .topo {
+        padding: 25px 20px 15px;
+    }
+
+    .topo h1 {
+        font-size: 20px;
+    }
+
+    .form-area {
+        padding: 15px 20px 25px;
+    }
+
+    .botoes {
+        flex-direction: column-reverse;
+    }
+
+    .botoes button {
+        width: 100%;
+    }
+}                      
