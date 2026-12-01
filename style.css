@@ -39,3 +39,42 @@
     line-height: 1.6;
 }
 
+/* ÁREA DO FORMULÁRIO */
+.form-area {
+    padding: 15px 35px 35px;
+}
+
+form h2 {
+    font-size: 14px;
+    color: #333333;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* CAMPOS */
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.campo label {
+    font-size: 11px;
+    color: #666666;
+    margin-bottom: 5px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 38px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    padding: 0 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    color: #333333;
+    background-color: #ffffff;
+    outline: none;
+    transition: 0.3s;
+}
