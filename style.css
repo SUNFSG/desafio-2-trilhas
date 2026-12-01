@@ -78,3 +78,21 @@ form h2 {
     outline: none;
     transition: 0.3s;
 }
+
+/* EFEITO NOS CAMPOS */
+.campo input:focus,
+.campo select:focus {
+    border-color: #243ca0;
+    box-shadow: 0 0 3px rgba(36, 60, 160, 0.25);
+}
+
+.campo input::placeholder {
+    color: #999999;
+}
+
+/* MENSAGENS DE ERRO */
+.erro {
+    font-size: 10px;
+    color: #c0392b;
+    margin-top: 4px;
+}
