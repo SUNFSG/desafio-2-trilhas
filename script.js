@@ -17,3 +17,29 @@ function tirarErro(id) {
   campo.classList.remove('invalido');
   textoErro.innerText = '';
 }
+
+// telefone da pessoa
+function validarTelefone() {
+  let telefone = document.getElementById('telefone').value;
+
+  // Essa função é para tirr os traços e espaços 
+  telefone = telefone.replace('(', '');
+  telefone = telefone.replace(')', '');
+  telefone = telefone.replace('-', '');
+  telefone = telefone.replaceAll(' ', '');
+
+  // função para informar que no telefone tem letras
+  if (isNaN(telefone)) {
+    mostrarErro('telefone', 'O telefone não pode ter letras');
+    return false;
+  }
+
+  // ddd + numero do celular da 11
+  if (telefone.length != 11) {
+    mostrarErro('telefone', 'Insira um número de celular válido');
+    return false;
+  }
+
+  tirarErro('telefone');
+  return true;
+}
