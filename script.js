@@ -43,3 +43,19 @@ function validarTelefone() {
   tirarErro('telefone');
   return true;
 }
+
+// email
+function validarEmail() {
+  let email = document.getElementById('email').value;
+
+  // confere se ta no formato certor
+  let formato = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (formato.test(email) == false) {
+    mostrarErro('email', 'Insira um e-mail válido');
+    return false;
+  }
+
+  tirarErro('email');
+  return true;
+}
