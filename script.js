@@ -99,3 +99,59 @@ function validarCpf() {
   tirarErro('cpf');
   return true;
 }
+
+// data do nascimento
+function validarNascimento() {
+  let texto = document.getElementById('nascimento').value;
+  let partes = texto.split('/');
+
+  if (partes.length != 3 || partes[0].length != 2 || partes[1].length != 2 || partes[2].length != 4) {
+    mostrarErro('nascimento', 'Use o formato dd/mm/aaaa');
+    return false;
+  }
+
+  let dia = Number(partes[0]);
+  let mes = Number(partes[1]);
+  let ano = Number(partes[2]);
+
+  // no javascript o mes comeca do 0, por isso o mes - 1
+  let data = new Date(ano, mes - 1, dia);
+
+  // se colocar 31/02 a data vira 02/03 sozinho, entao se mudou a data nao existe
+  if (data.getDate() != dia || data.getMonth() != mes - 1 || data.getFullYear() != ano) {
+    mostrarErro('nascimento', 'Essa data não existe');
+    return false;
+  }
+
+  let hoje = new Date();
+  if (data > hoje) {
+    mostrarErro('nascimento', 'A data não pode ser no futuro');
+    return false;
+  }
+
+  tirarErro('nascimento');
+  return true;
+}
+
+
+// eventos
+
+// quando sai do campo ja confere
+document.getElementById('telefone').addEventListener('blur', validarTelefone);
+document.getElementById('email').addEventListener('blur', validarEmail);
+document.getElementById('cpf').addEventListener('blur', validarCpf);
+document.getElementById('nascimento').addEventListener('blur', validarNascimento);
+
+// quando clica em fazer inscricao confere tudo
+document.getElementById('formulario').addEventListener('submit', function (evento) {
+  evento.preventDefault(); // nao deixa a pagina recarregar
+
+  let nascimentoOk = validarNascimento();
+  let cpfOk = validarCpf();
+  let emailOk = validarEmail();
+  let telefoneOk = validarTelefone();
+
+  if (nascimentoOk && cpfOk && emailOk && telefoneOk) {
+    alert('Inscrição feita com sucesso!');
+  }
+});
