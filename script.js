@@ -134,7 +134,24 @@ function validarNascimento() {
 }
 
 
+// termos
+function validarTermos() {
+  let marcado = document.getElementById('termos').checked;
+
+  if (marcado == false) {
+    mostrarErro('termos', 'Você precisa aceitar os termos para se inscrever');
+    return false;
+  }
+
+  tirarErro('termos');
+  return true;
+}
+
+
 // eventos
+
+// quando marca a caixa o erro some
+document.getElementById('termos').addEventListener('change', validarTermos);
 
 // quando sai do campo ja confere
 document.getElementById('telefone').addEventListener('blur', validarTelefone);
@@ -150,8 +167,9 @@ document.getElementById('formulario').addEventListener('submit', function (event
   let cpfOk = validarCpf();
   let emailOk = validarEmail();
   let telefoneOk = validarTelefone();
+  let termosOk = validarTermos();
 
-  if (nascimentoOk && cpfOk && emailOk && telefoneOk) {
+  if (nascimentoOk && cpfOk && emailOk && telefoneOk && termosOk) {
     alert('Inscrição feita com sucesso!');
   }
 });
