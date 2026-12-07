@@ -16,9 +16,25 @@
 /* CONTAINER PRINCIPAL */
 .container {
     width: 100%;
-    max-width: 500px;
+    max-width: 880px;
     background-color: #ffffff;
-    border-radius: 2px;   
+    border-radius: 2px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+}
+
+/* PAINEL DA IMAGEM */
+.painel {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    background-color: #2135a6;
+    display: flex;
+    align-items: center;
+}
+
+.painel img {
+    width: 100%;
+    display: block;
 }
 
 /* CABEÇALHO */
@@ -169,6 +185,17 @@ form h2 {
 }
 
 /* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    .container {
+        max-width: 500px;
+        grid-template-columns: 1fr;
+    }
+
+    .painel {
+        display: none;
+    }
+}
+
 @media (max-width: 600px) {
     body {
         padding: 15px;
